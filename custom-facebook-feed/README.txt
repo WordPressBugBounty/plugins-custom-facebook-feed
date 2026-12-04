@@ -3,8 +3,8 @@ Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Tags: Facebook, Facebook feed, Facebook posts, Facebook account, Facebook page
 Requires at least: 4.1
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 4.16.0
+Tested up to: 7.2
+Stable tag: 4.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -205,6 +205,9 @@ The most common reason for this is that an add-on or extension you have installe
 9. It's super easy to display your Facebook feed in any page or post
 
 == Changelog ==
+= 4.17.0 =
+* New: Added a feed API that Social Wall can use to read your Facebook feeds.
+
 = 4.16.0 =
 * New: The Embed button in the feed builder now opens a new Embed Feed window, and "Add to a Page" opens the editor with your Facebook Feed block already added. This needs WordPress 5.8 or later; on older versions the Embed button shows your feed shortcode instead.
 * Tweak: If you had turned on usage tracking, that choice now carries over to the Data Sharing setting when you update. If you never turned it on, or turned Data Sharing off, it stays off.

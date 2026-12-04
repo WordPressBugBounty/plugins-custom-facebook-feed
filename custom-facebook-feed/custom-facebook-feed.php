@@ -3,7 +3,7 @@
 Plugin Name: Smash Balloon Facebook Feed
 Plugin URI: https://smashballoon.com/custom-facebook-feed
 Description: Add completely customizable Facebook feeds to your WordPress site
-Version: 4.16.0
+Version: 4.17.0
 Author: Smash Balloon
 Author URI: http://smashballoon.com/
 License: GPLv2 or later
@@ -27,7 +27,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 if (! defined('ABSPATH')) {
 	exit; // Exit if accessed directly
 }
-define( 'CFFVER', '4.16.0' );
+define( 'CFFVER', '4.17.0' );
 if ( ! defined( 'CFF_SMASH_USAGE_TRACKING_API_URL' ) ) {
 	define( 'CFF_SMASH_USAGE_TRACKING_API_URL', 'https://usage.smashballoon.com/api' );
 }
@@ -144,6 +144,12 @@ function cff_main()
 	return CustomFacebookFeed\Custom_Facebook_Feed::instance();
 }
 cff_main();
+
+// The Facebook feed API for Social Wall, the same as in CFF 5.0. It loads on
+// plugins_loaded, so a CFF 5.0 loaded in the same request answers instead.
+add_action('plugins_loaded', function () {
+	require_once CFF_PLUGIN_DIR . 'inc/sbfb-api.php';
+}, 0);
 
 // Initialize the deactivation feedback survey.
 if ( class_exists( '\FacebookFeed\Vendor\Smashballoon\Framework\Packages\Feedback\FeedbackManager' ) ) {
